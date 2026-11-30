@@ -6,12 +6,14 @@
 
 No single cause has been pinned on the Juglet itself. Wear harms reassembly on other
 pots with simulated wear; whether the Juglet's real wear does the same is unmeasured.
-TORA's best so far is 8 of 9 sherds in their own place, but from one presentation only.
-Ticket 10 now gives TORA 26 presentations with 20 attempts each, the chance GARF had
-when it made 2 full reassemblies in about 1,400 attempts.
+Ticket 10's many-presentation test is complete. Its repeatability control exposed a
+problem with how TORA samples and turns the sherds before assembly. On November 4 the
+same model and random seed gave different sampled points and starting positions on 19
+of 21 CSC pots in two runs. The seed alone is insufficient for a controlled rerun of
+the original test.
 
 Weight: one real pot; four training runs of the rough recipe, two of the clean control.
-Next: score ticket 10's attempts; any full reassembly is staged for your look before it counts.
+Next: use paired inputs for comparisons that depend on showing the same sampled and turned sherds to each model.
 Picture: best_look_noise_t10_s18_d7.png | Top: your reassembly. Middle: a close attempt from ticket 10's run (job 32274395, rough-break training), not yet scored in the ticket. Sherds 2 (green) and 7 (dark grey) are out of place; the bottom row shows each at home and as placed.
 Viewer: `u10_juglet_rough1x_t09` (rough-break training, ticket 9)
 
@@ -521,9 +523,15 @@ declared unclosable.
   - **Which of the three:** the method failed (TORA on the Juglet). Separately, a
     repeatability fault, not a broken ruler: the seed-42 control did not reproduce
     tickets 08/09 because the loader turns and samples the sherds in a thread pool drawing
-    on one shared random stream, so no TORA "seed N" presentation can be re-made
-    (`tora/data/dataset.py:370`, `:502`; read from code, environment and data ruled out on
-    Spartan). Counts unaffected; the fix (a stream per sherd) is not made.
+    on one shared random stream (`tora/data/dataset.py:370`, `:502`). The November 4
+    comparison of saved inputs (jobs 34336337 and 34336345) found different points and
+    starting positions on 19 of 21 CSC pots across two runs of the same model and seed,
+    and on all 21 across the compared models at matching seeds. This limits repeatability
+    of the original test. The opt-in paired input path subsequently reproduced the same
+    sampled points and starting positions on all 21 CSC pots across four models at two
+    seeds, and in a separate same-model repeat (jobs 34484980–34484982).
+    [Input comparison](../../.scratch/wear-beyond-juglet/issues/06-run-tora.md) ·
+    [Paired input check](../../.scratch/wear-beyond-juglet/issues/19-pair-tora-presentations.md).
   - **Weight:** one pot, four training runs of one recipe, two for the control.
 
 - **Neither method fails on one bad sherd, and the body is often built right but put in the
