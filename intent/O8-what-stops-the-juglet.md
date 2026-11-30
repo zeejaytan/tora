@@ -13,8 +13,8 @@ of 21 CSC pots in two runs. The seed alone is insufficient for a controlled reru
 the original test.
 
 Weight: one real pot; four training runs of the rough recipe, two of the clean control.
-Next: use paired inputs for comparisons that depend on showing the same sampled and turned sherds to each model.
-Picture: best_look_noise_t10_s18_d7.png | Top: your reassembly. Middle: a close attempt from ticket 10's run (job 32274395, rough-break training), not yet scored in the ticket. Sherds 2 (green) and 7 (dark grey) are out of place; the bottom row shows each at home and as placed.
+Next: use paired inputs for comparisons that depend on showing the same sampled and turned sherds to each model. Ticket 10's visual review was conditional on an attempt meeting the full-reassembly threshold (see its checked staging criterion).
+Picture: best_look_noise_t10_s18_d7.png | Top: your reassembly. Middle: a close attempt from ticket 10's run (job 32274395, rough-break training). Sherds 2 (green) and 7 (dark grey) are out of place; the bottom row shows each at home and as placed.
 Viewer: `u10_juglet_rough1x_t09` (rough-break training, ticket 9)
 
 ## Why it matters

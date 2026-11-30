@@ -1,5 +1,7 @@
 # Agent assembly: does a general AI agent reassemble our sherds by looking?
 
+**Answers:** U16
+
 Requested by the conservator, 2026-10-12 (project thread "general agent paper, fracture part").
 
 **Prior work searched:** NOT searched before this spec was written (2026-10-12); the spec said

@@ -328,7 +328,7 @@ established: rough beats worn on the ladder. Weight: one real pot; two runs per 
 - [x] Ladder per pot and level, sign tests, readings applied.
 - [ ] Viewer pairs staged; conservator's look. Staged: `u10_juglet_{fresh,noise}_t08`
       (median attempts). Superseded by ticket 09's best-attempt pair for rough 1×, which the
-      conservator looked at on 2026-09-28. The t08 pairs themselves have no look or note.
+      conservator looked at on 2026-09-28. The t08 pairs themselves have no witnessed look or note. The conservator chose to close on the replication (see the 2026-10-06 status and ticket 09).
 - [x] Weight stated. Which of the three kinds named. Written back to O7 and U10
       (2026-10-06, with ticket 09; refute-finding not run, by the conservator's choice).
 - [x] Every `sbatch` has a laptop poll; sacct State/ExitCode recorded here.

@@ -8,7 +8,7 @@ per arm. Job: `scripts/hpc/juglet_two_held.slurm`.
 
 **Answers:** O8
 
-**Needs-eye:** `visual-qa/preview/manifest_twoheld_best.json` (stage: `python visual-qa/viewer/stage_pair.py visual-qa/viewer/pairs/twoheld_best.json`)
+**Needs-eye:** `visual-qa/preview/retired/manifest_twoheld_best.json` (stage: `python visual-qa/viewer/stage_pair.py visual-qa/viewer/pairs/twoheld_best.json`)
 
 **Blocked by:** none
 

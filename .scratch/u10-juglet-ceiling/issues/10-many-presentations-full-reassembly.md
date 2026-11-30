@@ -13,8 +13,8 @@ This ticket gives each trained adapter 26 presentations × 20 attempts.
 it at all, given enough attempts)
 **Blocked by:** 09 (the adapters)
 **Status:** resolved (2026-10-05)
-**Needs-eye:** any attempt that scores 9 of 9 right way round goes to visual-qa beside the
-conservator's reassembly before it is called a full reassembly.
+**Needs-eye:** none for this run. The criterion below required a viewer review for a
+candidate scoring 9 of 9 right way round. The completed run had no candidate at that threshold.
 
 Knob: `SEEDS="42 1 … 25"` in `scripts/hpc/u10_juglet_arm.slurm` (one `sample.py` per seed,
 `seed=<n>`; 42 = today's run). No retraining.

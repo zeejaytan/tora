@@ -10,6 +10,8 @@ criteria are now **behavioural** and **bounded-range**.
 
 ## Where it stands
 
+The conservator closed the ticket 08 comparison on the ticket 09 replication on 6 October. The separate ticket 08 viewer pairs carry no conservator note.
+
 Training TORA on rough breaks did better on the Juglet than training on clean breaks, and
 the gain held when repeated. Training on worn breaks did not give back sherd 1 and has
 been dropped. These results are in tickets 08 and 09 and not yet written here.
