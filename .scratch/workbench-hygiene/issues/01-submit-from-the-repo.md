@@ -6,7 +6,7 @@
 
 **Blocked by:** None (can start immediately).
 
-**Status:** done
+**Status:** resolved
 
 Amendment 4.2. `AGENTS.md` says the operational copies are sbatch'd from the outer folder and synced by hand. Two copies drift. Diff each outer copy against its `scripts/hpc/` twin, commit real differences, then archive the copies under rule 13 and change `AGENTS.md`.
 
