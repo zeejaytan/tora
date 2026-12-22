@@ -5,6 +5,7 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
 #SBATCH --time=01:00:00
+#SBATCH --output=/data/gpfs/projects/punim2657/TORA/agent_assembly/logs/%x_%j.log
 set -euo pipefail
 # agent-assembly ticket 06: score the committed Opus 5.6 poses, and October's runs again beside
 # them so both models are read by one scorer. The answer key (tasks_v1/secret) stays on Spartan.
