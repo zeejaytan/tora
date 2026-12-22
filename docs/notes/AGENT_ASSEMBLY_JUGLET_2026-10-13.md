@@ -1,5 +1,9 @@
 # A general AI agent reassembling the Juglet by sight (AssemblyWorld test), 2026-10-13
 
+> **Superseded in part, 2026-12-22.** With Claude Opus 5.6 the same test gives 9 of 12 pairs the right
+> way round (1 of 12 here) and one complete 9-of-9 Juglet in 3 attempts from scratch. The conclusions below hold for
+> the October model only. Ticket `.scratch/agent-assembly/issues/06-opus-5-6-rerun.md`.
+
 Spec and tickets: `.scratch/agent-assembly/`. Paper: AssemblyWorld, arXiv 2609.40353v1
 (pr-papers `text/assemblyworld-2609.40353v1.md`). Scored by job 32842542 (COMPLETED 0:0);
 pilot by 32819965; tasks prepared by 32804650. Pictures and per-run JSON: project files
