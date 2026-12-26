@@ -527,9 +527,10 @@ class PointCloudDataset(Dataset):
         # Global centering: on the given sherds' own mean, or on the whole pot's (whole_pot_path)
         frame = data.get("whole_pot_frame")
         if frame is None:
-            pts_gt, _ = center_pcd(pts_gt)
+            pts_gt, centre = center_pcd(pts_gt)
         else:
             pts_gt = pts_gt - frame[0]
+            centre = frame[0]
 
         # Rotate point clouds to y-up
         pts_gt, normals_gt = self._make_y_up(pts_gt, normals_gt)
@@ -660,6 +661,24 @@ class PointCloudDataset(Dataset):
         results["anchor_parts"] = anchor.astype(bool)
         results["anchor_indices"] = anchor_mask.astype(bool)
         results["init_rotation"] = init_rot.astype(np.float32)
+
+        # Inverse of x_cloud = P (x - centre) / scale: x = scale * P^T x_cloud + centre.
+        # NaN when a scale knob that this matrix does not account for is in use.
+        cloud_to_units = np.full((4, 4), np.nan, dtype=np.float64)
+        if not self.normalize_object_scale and self.scale_multiplier == 1.0:
+            cloud_to_units = np.zeros((4, 4), dtype=np.float64)
+            if self.up_axis == "y":
+                P = np.eye(3, dtype=np.float64)
+            elif self.up_axis == "z":
+                P = np.array([[1.0, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, 1.0, 0.0]], dtype=np.float64)
+            elif self.up_axis == "x":
+                P = np.array([[0.0, 1.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 1.0]], dtype=np.float64)
+            else:
+                raise ValueError(f"Invalid up axis: {self.up_axis}")
+            cloud_to_units[:3, :3] = float(scale) * P.T
+            cloud_to_units[:3, 3] = np.asarray(centre, dtype=np.float64)
+            cloud_to_units[3, 3] = 1.0
+        results["cloud_to_units"] = cloud_to_units
 
         return results
 

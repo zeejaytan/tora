@@ -178,6 +178,7 @@ class FlowVisualizationCallback(VisualizationCallback):
         rotations: Optional[list[torch.Tensor]] = None,
         translations: Optional[list[torch.Tensor]] = None,
         scale: Optional[torch.Tensor] = None,
+        cloud_to_units: Optional[Any] = None,
     ) -> None:
         """Dump posed 3D clouds + metadata for one sample (all K generations).
 
@@ -212,6 +213,10 @@ class FlowVisualizationCallback(VisualizationCallback):
                 data["generations_proposed"] = np.stack(proposed)
             if scale is not None:
                 data["scale"] = float(scale.reshape(-1)[0])
+            if cloud_to_units is not None:
+                if torch.is_tensor(cloud_to_units):
+                    cloud_to_units = cloud_to_units.detach().cpu().numpy()
+                data["cloud_to_units"] = np.asarray(cloud_to_units, dtype=np.float64)
             np.savez_compressed(out_dir / f"{sample_name.replace('/', '_')}.npz", **data)
         except Exception as e:
             logger.error(f"Error saving assembly npz for sample {sample_name}: {e}")
@@ -325,6 +330,7 @@ class FlowVisualizationCallback(VisualizationCallback):
                         rotations=[rotations_list[n][i] for n in range(K)] if rotations_list else None,
                         translations=[translations_list[n][i] for n in range(K)] if translations_list else None,
                         scale=scale_tensor[i] if scale_tensor is not None else None,
+                        cloud_to_units=batch["cloud_to_units"][i] if "cloud_to_units" in batch else None,
                     )
                 if self.max_samples_per_batch is not None and i >= self.max_samples_per_batch:
                     break
@@ -406,6 +412,7 @@ class FlowVisualizationCallback(VisualizationCallback):
                     rotations=[rotations_list[n][i] for n in range(K)] if rotations_list else None,
                     translations=[translations_list[n][i] for n in range(K)] if translations_list else None,
                     scale=scale_tensor[i] if scale_tensor is not None else None,
+                    cloud_to_units=batch["cloud_to_units"][i] if "cloud_to_units" in batch else None,
                 )
 
             if self.max_samples_per_batch is not None and i >= self.max_samples_per_batch:
