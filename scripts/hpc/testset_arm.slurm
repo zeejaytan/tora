@@ -4,8 +4,8 @@
 #SBATCH --gres=none
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
-#SBATCH --mem=2G
-#SBATCH --time=00:10:00
+#SBATCH --mem=16G
+#SBATCH --time=00:30:00
 #SBATCH --output=/data/gpfs/projects/punim2657/TORA/logs/testset_arm_%x_%j.out
 
 # U21 ticket 15: TORA runner on the worn-pottery test sets. The top-level job
@@ -52,6 +52,25 @@ if [ -z "${SLURM_ARRAY_TASK_ID:-}" ]; then
         *) PART=gpu-a100; TL=12:00:00 ;;
     esac
     mkdir -p "$RUN_DIR/logs"
+    # envs/tora has no numpy, yaml, pandas or networkx of its own: it borrowed them from
+    # ~/.local, and yaml vanished from there in the middle of job 37675481 (2026-12-30).
+    # The run carries its own copies, and the imports are proved here, before any GPU queue.
+    PY=$P/TORA/envs/tora/bin/python
+    "$PY" -m pip install --quiet --no-deps --no-cache-dir --only-binary=:all: --target "$RUN_DIR/pydeps" \
+        numpy==2.2.6 pyyaml==6.0.3 networkx==3.4.2 pandas==2.3.3 pytz==2025.2 tzdata==2025.2
+    (
+        source "$P/agent/pr-workspace/scripts/run_from_commit.sh" "$CANONICAL" "$SOURCE_COMMIT" "$RUN_DIR"
+        cd "$SRC"
+        PYTHONNOUSERSITE=1 PYTHONPATH="$RUN_DIR/pydeps" XDG_CACHE_HOME="$RUN_DIR/cache" "$PY" - <<'PY'
+import runpy, sys
+sys.path.insert(0, ".")
+runpy.run_path("sample.py", run_name="import_check")
+import h5py, numpy, pandas, yaml, tora.visualizer
+borrowed = sorted(n for n, m in sys.modules.items() if "/.local/lib/" in (getattr(m, "__file__", None) or ""))
+assert not borrowed, borrowed[:10]
+print("imports ok; numpy", numpy.__version__, numpy.__file__, "yaml", yaml.__version__)
+PY
+    )
     after_args=()
     [ -z "$AFTER" ] || after_args=("--dependency=afterany:${AFTER//\//:}")
     id=$($P/agent/pr-workspace/scripts/spartan-sbatch --parsable --export=ALL \
@@ -79,6 +98,7 @@ export TORCH_CUDA_ARCH_LIST="8.0;8.6;8.9;9.0"
 export HF_HOME="$TORA_ROOT/.hf-cache"
 export XDG_CACHE_HOME="$RUN_DIR/cache"
 export WANDB_MODE=offline
+export PYTHONNOUSERSITE=1 PYTHONPATH="$RUN_DIR/pydeps"
 mkdir -p "$XDG_CACHE_HOME"
 
 for seed in "${SEEDS[@]}"; do
