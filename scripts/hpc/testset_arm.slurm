@@ -56,6 +56,7 @@ if [ -z "${SLURM_ARRAY_TASK_ID:-}" ]; then
     # ~/.local, and yaml vanished from there in the middle of job 37675481 (2026-12-30).
     # The run carries its own copies, and the imports are proved here, before any GPU queue.
     PY=$P/TORA/envs/tora/bin/python
+    export PIP_DISABLE_PIP_VERSION_CHECK=1
     "$PY" -m pip install --quiet --no-deps --no-cache-dir --only-binary=:all: --target "$RUN_DIR/pydeps" \
         numpy==2.2.6 pyyaml==6.0.3 networkx==3.4.2 pandas==2.3.3 pytz==2025.2 tzdata==2025.2
     (
@@ -66,7 +67,7 @@ import runpy, sys
 sys.path.insert(0, ".")
 runpy.run_path("sample.py", run_name="import_check")
 import h5py, numpy, pandas, yaml, tora.visualizer
-borrowed = sorted(n for n, m in sys.modules.items() if "/.local/lib/" in (getattr(m, "__file__", None) or ""))
+borrowed = sorted(n for n, m in list(sys.modules.items()) if "/.local/lib/" in (getattr(m, "__file__", None) or ""))
 assert not borrowed, borrowed[:10]
 print("imports ok; numpy", numpy.__version__, numpy.__file__, "yaml", yaml.__version__)
 PY
