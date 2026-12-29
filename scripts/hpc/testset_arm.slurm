@@ -67,7 +67,7 @@ import runpy, sys
 sys.path.insert(0, ".")
 runpy.run_path("sample.py", run_name="import_check")
 import h5py, numpy, pandas, yaml, tora.visualizer
-borrowed = sorted(n for n, m in list(sys.modules.items()) if "/.local/lib/" in (getattr(m, "__file__", None) or ""))
+borrowed = sorted(n for n, m in list(sys.modules.items()) if "/.local/lib/" in str(getattr(m, "__dict__", {}).get("__file__")))
 assert not borrowed, borrowed[:10]
 print("imports ok; numpy", numpy.__version__, numpy.__file__, "yaml", yaml.__version__)
 PY
