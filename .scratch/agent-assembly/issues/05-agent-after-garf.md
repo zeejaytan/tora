@@ -7,7 +7,7 @@ adapters, GARF rough-worn-dose), paper's GARF -> agent order; count sherds gaine
 
 **Blocked by:** 04 (only if the whole-Juglet runs show the agent can handle 9 sherds at all)
 
-**Status:** results-in
+**Status:** resolved — written into U16 (2026-12-31)
 
 ## Comments
 

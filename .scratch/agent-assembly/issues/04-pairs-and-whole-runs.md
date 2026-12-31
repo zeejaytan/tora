@@ -7,7 +7,7 @@ scored by 03. Pilot first: 2 pairs and 1 whole run.
 
 **Blocked by:** 01, 02, 03
 
-**Status:** results-in
+**Status:** resolved — written into U16 (2026-12-31)
 
 - [x] Pilot (2 pairs x 1, whole x 1), scored job 32819965 (COMPLETED 0:0); pictures looked at
   - pair 0-7 (neck/handle sherd + body strip): strip found its gap but **upside down** (turned 173 deg,

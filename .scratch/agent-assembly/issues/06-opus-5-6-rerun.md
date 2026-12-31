@@ -7,7 +7,7 @@ agent, scored by the same scorer on Spartan.
 
 **Blocked by:** None (can start immediately)
 
-**Status:** results-in
+**Status:** resolved — written into U16 (2026-12-31)
 
 Asked by the conservator, 2026-12-22 ("can we test if opus 5.6 ... sherd assembly has improved").
 
