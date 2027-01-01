@@ -12,7 +12,9 @@
 # submits one GPU array task per set; each task runs sample.py once per seed.
 # Params in $RUN_DIR/run.json: inputs (absolute), sets (slash-joined; default all
 # .hdf5 sets under inputs), seeds (1-10 or 1), draws (default 20), short=1,
-# after (slash-joined job ids: the GPU tasks wait until these have ended).
+# after (slash-joined job ids: the GPU tasks wait until these have ended),
+# adapter (folder under TORA/output whose last.ckpt is run instead of released TORA, with the
+# LoRA settings of u10_juglet_arm.slurm; default none).
 set -euo pipefail
 P=/data/gpfs/projects/punim2657
 export PYTHONDONTWRITEBYTECODE=1
@@ -25,6 +27,8 @@ SEEDS_RAW=$(param seeds)
 DRAWS=$(param draws)
 SHORT=$(param short)
 AFTER=$(param after)
+ADAPTER=$(param adapter)
+[ -z "$ADAPTER" ] || [ -s "$P/TORA/output/$ADAPTER/last.ckpt" ] || { echo "no adapter TORA/output/$ADAPTER/last.ckpt" >&2; exit 2; }
 [ -n "$DRAWS" ] || DRAWS=20
 [ -n "$SEEDS_RAW" ] || SEEDS_RAW=1
 [ -n "$INPUTS" ] || { echo "inputs must be an absolute path" >&2; exit 2; }
@@ -101,6 +105,15 @@ export XDG_CACHE_HOME="$RUN_DIR/cache"
 export WANDB_MODE=offline
 export PYTHONNOUSERSITE=1 PYTHONPATH="$RUN_DIR/pydeps"
 mkdir -p "$XDG_CACHE_HOME"
+LORA=(lora.enabled=false)
+if [ -n "$ADAPTER" ]; then
+    BASE=$CKPT
+    CKPT=$TORA_ROOT/output/$ADAPTER/last.ckpt
+    LORA=(lora.enabled=true lora.r=128 lora.alpha=256 lora.dropout=0.1 lora.last_n_blocks=6 lora.train_head=false lora.active=true)
+    # nothing but the adapter may differ from released TORA
+    python "$SRC/scripts/diff_adapter_checkpoint.py" --base "$BASE" --trained "$CKPT" --strict
+fi
+echo "adapter: ${ADAPTER:-none}"
 
 for seed in "${SEEDS[@]}"; do
     outdir="$RUN_DIR/out/clouds/$ds/s$seed"
@@ -121,7 +134,7 @@ for seed in "${SEEDS[@]}"; do
         "data.dataset_names=[$ds]" \
         data.batch_size=4 \
         data.anchor_free=false \
-        lora.enabled=false \
+        "${LORA[@]}" \
         "++data.presentation_seed=$seed" \
         ${whole[@]+"${whole[@]}"} \
         seed="$seed" \
